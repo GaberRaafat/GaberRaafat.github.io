@@ -3,972 +3,1304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ahmed Moenes | AEC Developer</title>
+    <title>Gaber Raafat | AEC Developer</title>
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         /* --- GLOBAL STYLES --- */
         :root {
-            --bg-color: #1a1a1a;
-            --bg-light: #2d2d2d;
-            --text-color: #a0a0a0;
-            --text-bright: #e5e5e5;
-            --accent-color: #f97316;
-            --accent-hover: rgba(249, 115, 22, 0.1);
-            --card-hover: rgba(45, 45, 45, 0.6);
+            --bg-dark: #0a0a0a;
+            --bg-section: #111111;
+            --bg-card: #1a1a1a;
+            --text-light: #f5f0e8;
+            --text-muted: #8a8a8a;
+            --accent-cream: #e8dcc4;
+            --accent-warm: #c9a87c;
+            --border-color: #2a2a2a;
+            --gradient-start: #c9a87c;
+            --gradient-end: #e8dcc4;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-snap-type: y proximity;
         }
 
         ::selection {
-            background: var(--accent-color);
-            color: var(--bg-color);
+            background: var(--accent-warm);
+            color: var(--bg-dark);
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
+            color: var(--text-light);
+            background-color: var(--bg-dark);
             font-size: 16px;
+            overflow-x: hidden;
         }
 
         a { 
             text-decoration: none; 
             color: inherit; 
-            transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         ul { list-style: none; }
 
-        /* --- MAIN LAYOUT --- */
-        .wrapper {
-            display: flex;
-            max-width: 1400px;
-            margin: 0 auto;
-            min-height: 100vh;
-        }
-
-        /* --- LEFT SIDEBAR (Fixed) --- */
-        .sidebar {
-            width: 48%;
-            max-width: 600px;
-            padding: 100px 50px;
-            position: sticky;
-            top: 0;
-            height: 100vh;
+        /* --- FLOATING NAVIGATION --- */
+        .floating-nav {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            gap: 20px;
         }
 
-        .sidebar-content {
-            display: flex;
-            flex-direction: column;
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
         }
 
-        .name {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--text-bright);
-            margin-bottom: 10px;
-            letter-spacing: -0.02em;
-        }
-
-        .title {
-            font-size: 1.25rem;
+        .nav-dot::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
             font-weight: 500;
-            color: var(--text-bright);
-            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
         }
 
-        .tagline {
-            font-size: 1rem;
-            color: var(--text-color);
-            max-width: 350px;
-            line-height: 1.7;
+        .nav-dot:hover::before,
+        .nav-dot.active::before {
+            opacity: 1;
+            right: 30px;
         }
 
-        /* --- NAVIGATION --- */
-        .nav {
-            margin-top: 60px;
+        .nav-dot:hover,
+        .nav-dot.active {
+            border-color: var(--accent-cream);
+            background: var(--accent-cream);
+            transform: scale(1.2);
         }
 
-        .nav-list {
+        /* --- HERO SECTION --- */
+        .hero-section {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            position: relative;
+            background: var(--bg-dark);
+            scroll-snap-align: start;
         }
 
-        .nav-item {
+        .hero-number {
+            position: absolute;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-greeting {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .hero-greeting .bracket {
+            color: var(--accent-warm);
+        }
+
+        .hero-tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 15px;
-            padding: 8px 0;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-color);
-            cursor: pointer;
-            transition: all 0.25s ease;
+            flex-wrap: wrap;
         }
 
-        .nav-item:hover,
-        .nav-item.active {
-            color: var(--text-bright);
+        .hero-tagline .icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 8px;
+            color: var(--bg-dark);
+            font-size: 1.2rem;
         }
 
-        .nav-line {
-            width: 30px;
-            height: 1px;
-            background: var(--text-color);
-            transition: all 0.25s ease;
-        }
-
-        .nav-item:hover .nav-line,
-        .nav-item.active .nav-line {
-            width: 60px;
-            background: var(--text-bright);
-        }
-
-        /* --- SOCIAL LINKS --- */
-        .social-links {
-            display: flex;
-            gap: 25px;
-            margin-top: auto;
-        }
-
-        .social-links a {
-            font-size: 1.5rem;
-            color: var(--text-color);
-            transition: all 0.25s ease;
-        }
-
-        .social-links a:hover {
-            color: var(--accent-color);
-            transform: translateY(-3px);
-        }
-
-        /* --- RIGHT CONTENT (Scrollable) --- */
-        .main-content {
-            flex: 1;
-            padding: 100px 50px;
-            padding-right: 100px;
-        }
-
-        section {
-            margin-bottom: 120px;
-            scroll-margin-top: 100px;
-        }
-
-        .section-title {
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-bright);
+        .hero-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 400;
+            color: var(--accent-cream);
             margin-bottom: 40px;
-            position: sticky;
-            top: 0;
-            background: var(--bg-color);
-            padding: 20px 0;
-            z-index: 10;
-            display: none;
         }
 
-        /* --- ABOUT SECTION --- */
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1rem;
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 50px;
             line-height: 1.8;
         }
 
-        .about-text a,
-        .about-text strong {
-            color: var(--text-bright);
-            font-weight: 500;
-        }
-
-        .about-text a:hover {
-            color: var(--accent-color);
-        }
-
-        .highlight {
-            color: var(--accent-color);
-        }
-
-        /* --- EXPERIENCE CARDS --- */
-        .experience-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .experience-card {
-            display: grid;
-            grid-template-columns: 140px 1fr;
-            gap: 20px;
-            padding: 25px;
-            border-radius: 8px;
-            transition: all 0.25s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .experience-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 8px;
-            background: transparent;
-            border: 1px solid transparent;
-            transition: all 0.25s ease;
-        }
-
-        .experience-card:hover::before {
-            background: var(--card-hover);
-            border-color: rgba(249, 115, 22, 0.2);
-        }
-
-        .experience-card:hover {
-            box-shadow: 0 0 30px rgba(249, 115, 22, 0.08);
-        }
-
-        .experience-date {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-color);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding-top: 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
             gap: 12px;
-        }
-
-        .company-logo {
-            width: 130px;
-            height: 80px;
-            object-fit: contain;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 8px;
-            transition: all 0.25s ease;
-        }
-
-        .experience-card:hover .company-logo {
-            background: rgba(249, 115, 22, 0.1);
-        }
-
-        .experience-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .experience-role {
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--text-bright);
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .experience-card:hover .experience-role {
-            color: var(--accent-color);
-        }
-
-        .experience-role .arrow {
+            padding: 18px 40px;
+            background: transparent;
+            border: 2px solid var(--accent-cream);
+            color: var(--accent-cream);
             font-size: 0.875rem;
-            transition: transform 0.25s ease;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .experience-card:hover .experience-role .arrow {
-            transform: translate(4px, -4px);
+        .cta-button:hover {
+            background: var(--accent-cream);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 168, 124, 0.3);
         }
 
-        .experience-company {
-            font-size: 0.875rem;
-            color: var(--text-color);
-            margin-bottom: 12px;
-        }
-
-        .experience-desc {
-            font-size: 0.875rem;
-            line-height: 1.7;
-            color: var(--text-color);
-            margin-bottom: 15px;
-        }
-
-        /* --- TECH TAGS --- */
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .tech-tag {
-            background: rgba(94, 234, 212, 0.1);
-            color: var(--accent-color);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        /* --- PROJECT CARDS --- */
-        .project-list {
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            animation: bounce 2s infinite;
         }
 
-        .project-card {
-            display: grid;
-            grid-template-columns: 210px 1fr;
-            gap: 25px;
-            padding: 25px;
-            border-radius: 8px;
-            transition: all 0.25s ease;
-            cursor: pointer;
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* --- SECTION STYLES --- */
+        .section {
+            min-height: 100vh;
+            padding: 100px 80px;
             position: relative;
+            scroll-snap-align: start;
         }
 
-        .project-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 8px;
-            background: transparent;
-            border: 1px solid transparent;
-            transition: all 0.25s ease;
-        }
-
-        .project-card:hover::before {
-            background: var(--card-hover);
-            border-color: rgba(249, 115, 22, 0.2);
-        }
-
-        .project-card:hover {
-            box-shadow: 0 0 30px rgba(249, 115, 22, 0.08);
-        }
-
-        .project-image {
-            width: 200px;
-            height: 130px;
-            object-fit: contain;
-            border-radius: 6px;
-            border: 2px solid var(--bg-light);
-            background: rgba(255, 255, 255, 0.03);
-            transition: border-color 0.25s ease;
-        }
-
-        .project-card:hover .project-image {
-            border-color: rgba(249, 115, 22, 0.4);
-        }
-
-        .project-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .project-title {
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--text-bright);
-            margin-bottom: 8px;
+        .section-header {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 30px;
+            margin-bottom: 60px;
         }
 
-        .project-card:hover .project-title {
-            color: var(--accent-color);
-        }
-
-        .project-title .arrow {
+        .section-number {
             font-size: 0.875rem;
-            transition: transform 0.25s ease;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
         }
 
-        .project-card:hover .project-title .arrow {
-            transform: translate(4px, -4px);
+        .section-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 500;
+            color: var(--text-light);
         }
 
-        .project-desc {
-            font-size: 0.875rem;
-            line-height: 1.7;
-            color: var(--text-color);
+        .section-title .bracket {
+            color: var(--accent-warm);
         }
 
-        /* --- SKILLS SECTION --- */
-        .skills-grid {
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            background: var(--bg-section);
+            display: flex;
+            align-items: center;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .about-text strong {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .about-text .highlight {
+            color: var(--accent-warm);
+            font-weight: 500;
+        }
+
+        .about-stats {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 30px;
+            margin-top: 40px;
         }
 
-        .skill-category h3 {
+        .stat-item {
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent-warm);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
             font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-bright);
-            margin-bottom: 15px;
+            color: var(--text-muted);
+            text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
-        .skill-category ul {
+        .about-image-area {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            justify-content: center;
+            gap: 30px;
         }
 
-        .skill-category li {
+        .skill-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-pill {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
             font-size: 0.875rem;
-            color: var(--text-color);
-            padding-left: 15px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--accent-warm);
+            color: var(--accent-cream);
+            transform: translateY(-2px);
+        }
+
+        /* --- EXPERIENCE SECTION --- */
+        .experience-section {
+            background: var(--bg-dark);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
             position: relative;
         }
 
-        .skill-category li::before {
-            content: '▹';
+        .timeline::before {
+            content: '';
             position: absolute;
             left: 0;
-            color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-warm), transparent);
+        }
+
+        .timeline-item {
+            padding-left: 50px;
+            padding-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 3px solid var(--accent-warm);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent-warm);
+            box-shadow: 0 0 20px rgba(201, 168, 124, 0.5);
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--accent-cream);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-role {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .timeline-company {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: var(--accent-warm);
+            margin-bottom: 15px;
+        }
+
+        .company-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: var(--bg-card);
+            padding: 4px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .company-logo {
+            border-color: var(--accent-warm);
+            transform: scale(1.1);
+        }
+
+        .timeline-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            padding: 8px 16px;
+            background: rgba(201, 168, 124, 0.1);
+            border: 1px solid rgba(201, 168, 124, 0.3);
+            border-radius: 6px;
             font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-cream);
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(201, 168, 124, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-section {
+            background: var(--bg-section);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-warm);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-header {
+            padding: 40px 35px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--bg-dark);
+        }
+
+        .project-arrow {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-arrow {
+            color: var(--accent-cream);
+            transform: translate(5px, -5px);
+        }
+
+        .project-content {
+            padding: 0 35px 35px;
+        }
+
+        .project-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .project-name::before {
+            content: '.';
+            color: var(--accent-warm);
+        }
+
+        .project-subtitle {
+            font-size: 0.875rem;
+            color: var(--accent-warm);
+            margin-bottom: 15px;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .project-impact {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(201, 168, 124, 0.15);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-cream);
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-section {
+            background: var(--bg-dark);
+        }
+
+        .skills-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .skill-category {
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-warm);
+            transform: translateY(-5px);
+        }
+
+        .skill-category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-cream);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .skill-item::before {
+            content: '◆';
+            font-size: 0.5rem;
+            color: var(--accent-warm);
+        }
+
+        .skill-item:hover {
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background: var(--bg-section);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 700px;
+        }
+
+        .contact-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .contact-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .contact-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent-warm);
+            transform: translateY(-5px);
+        }
+
+        .contact-link i {
+            font-size: 2rem;
+            color: var(--accent-cream);
+        }
+
+        .contact-link span {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent-warm);
+            color: var(--accent-cream);
+            transform: translateY(-3px);
         }
 
         /* --- FOOTER --- */
+        .footer {
+            padding: 40px 80px;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .footer-text {
             font-size: 0.875rem;
-            color: var(--text-color);
-            line-height: 1.7;
-            max-width: 500px;
+            color: var(--text-muted);
         }
 
         .footer-text a {
-            color: var(--text-bright);
-            font-weight: 500;
+            color: var(--accent-cream);
         }
 
         .footer-text a:hover {
-            color: var(--accent-color);
-        }
-
-        /* --- GRADIENT BACKGROUND EFFECT --- */
-        .gradient-bg {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-            transition: transform 0.3s ease-out;
+            color: var(--accent-warm);
         }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 1200px) {
-            .sidebar {
-                padding: 80px 40px;
-            }
-            .main-content {
-                padding: 80px 40px;
-                padding-right: 60px;
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 1024px) {
-            .wrapper {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                position: relative;
-                width: 100%;
-                max-width: none;
-                height: auto;
-                padding: 80px 50px 50px;
-            }
-
-            .nav {
+            .floating-nav {
                 display: none;
             }
 
-            .main-content {
-                padding: 50px;
+            .hero-section,
+            .section {
+                padding: 80px 40px;
             }
 
-            .section-title {
-                display: block;
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
             }
 
-            .gradient-bg {
-                display: none;
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-number {
+                left: 40px;
             }
         }
 
         @media (max-width: 768px) {
-            .sidebar {
-                padding: 60px 25px 40px;
+            .hero-section,
+            .section {
+                padding: 60px 25px;
             }
 
-            .name {
-                font-size: 2.5rem;
-            }
-
-            .title {
-                font-size: 1.1rem;
-            }
-
-            .main-content {
-                padding: 40px 25px;
-            }
-
-            .experience-card,
-            .project-card {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-
-            .experience-date {
-                order: -1;
-            }
-
-            .project-image {
-                width: 100%;
-                height: 180px;
+            .hero-number {
+                position: relative;
+                left: 0;
+                top: 0;
+                transform: none;
+                margin-bottom: 30px;
+                text-align: center;
             }
 
             .skills-grid {
                 grid-template-columns: 1fr;
             }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 40px 25px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="gradient-bg" id="gradientBg"></div>
-    
-    <div class="wrapper">
-        <!-- LEFT SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-content">
-                <h1 class="name">Ahmed Moenes</h1>
-                <h2 class="title">AEC Developer & Civil Engineer</h2>
-                <p class="tagline">I transform manual engineering struggles into automated software solutions for the AEC industry.</p>
+    <!-- FLOATING NAVIGATION -->
+    <nav class="floating-nav">
+        <div class="nav-dot active" data-target="hero" data-label="Home"></div>
+        <div class="nav-dot" data-target="about" data-label="About"></div>
+        <div class="nav-dot" data-target="experience" data-label="Experience"></div>
+        <div class="nav-dot" data-target="projects" data-label="Projects"></div>
+        <div class="nav-dot" data-target="skills" data-label="Skills"></div>
+        <div class="nav-dot" data-target="contact" data-label="Contact"></div>
+    </nav>
 
-                <nav class="nav">
-                    <ul class="nav-list">
-                        <li class="nav-item active" data-target="about">
-                            <span class="nav-line"></span>
-                            <span>About</span>
-                        </li>
-                        <li class="nav-item" data-target="experience">
-                            <span class="nav-line"></span>
-                            <span>Experience</span>
-                        </li>
-                        <li class="nav-item" data-target="projects">
-                            <span class="nav-line"></span>
-                            <span>Projects</span>
-                        </li>
-                        <li class="nav-item" data-target="skills">
-                            <span class="nav-line"></span>
-                            <span>Skills</span>
-                        </li>
-                    </ul>
-                </nav>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+        <span class="hero-number">01</span>
+        <div class="hero-content">
+            <h1 class="hero-greeting">
+                <span class="bracket">&lt;</span>Hello, I'm Gaber!<span class="bracket">&gt;</span>
+            </h1>
+            <div class="hero-tagline">
+                <span class="bracket">&lt;</span>I develop
+                <span class="icon"><i class='bx bx-code-alt'></i></span>
+                and automate
+                <span class="icon"><i class='bx bx-building-house'></i></span>
+            </div>
+            <h2 class="hero-subtitle">BIM workflows.<span class="bracket">&gt;</span></h2>
+            <p class="hero-description">
+                AEC Software Developer specializing in fire protection engineering systems 
+                and Building Information Modeling automation. Bridging civil engineering 
+                expertise with cutting-edge software development.
+            </p>
+            <a href="#contact" class="cta-button">
+                Work with me
+                <i class='bx bx-right-arrow-alt'></i>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <i class='bx bx-chevron-down'></i>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2 class="section-title">
+                        <span class="bracket">&lt;</span>About Me<span class="bracket">/&gt;</span>
+                    </h2>
+                </div>
+                <p>
+                    I graduated with <span class="highlight">Excellent with Honours</span> from 
+                    <strong>Shoubra Faculty of Engineering</strong> in 2022, ranking 
+                    <span class="highlight">2nd in my class</span> with a specialization in Project Management.
+                </p>
+                <p>
+                    Following my degree, I completed an intensive <span class="highlight">9-month AEC Informatics 
+                    diploma</span> at the prestigious <strong>Information Technology Institute (ITI)</strong>, 
+                    where I developed a comprehensive Common Data Environment platform for collaborative BIM 
+                    workflows and ISO 19650 compliance.
+                </p>
+                <p>
+                    Currently, I'm a developer at <strong>Auto BIM Route AI</strong>, working on 
+                    cutting-edge generative AI solutions that revolutionize MEP system design through intelligent, 
+                    clash-free automated routing and placement.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">80%</div>
+                        <div class="stat-label">Time Reduction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Major Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">950+</div>
+                        <div class="stat-label">Training Hours</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image-area">
+                <h3 style="color: var(--accent-cream); margin-bottom: 20px; font-size: 1.1rem;">Core Expertise</h3>
+                <div class="skill-pill-container">
+                    <span class="skill-pill">Revit API</span>
+                    <span class="skill-pill">C# / .NET</span>
+                    <span class="skill-pill">WPF / MVVM</span>
+                    <span class="skill-pill">Fire Protection</span>
+                    <span class="skill-pill">BIM Automation</span>
+                    <span class="skill-pill">IFC Standards</span>
+                    <span class="skill-pill">AI Algorithms</span>
+                    <span class="skill-pill">Graph Analysis</span>
+                    <span class="skill-pill">ASP.NET Core</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="section experience-section" id="experience">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">
+                <span class="bracket">&lt;</span>Experience<span class="bracket">/&gt;</span>
+            </h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Feb 2026 — Present</div>
+                <h3 class="timeline-role">Software Developer</h3>
+                <div class="timeline-company">
+                    <img src="Images/Auto BIM Route.png" alt="Auto BIM Route AI" class="company-logo">
+                    <span>Auto BIM Route AI</span>
+                </div>
+                <p class="timeline-desc">
+                    Developing cutting-edge generative AI algorithms that automatically understand complex 
+                    3D building spaces and generate optimized, clash-free MEP system placements. Building 
+                    robust WPF interfaces for AI-generated solutions and implementing intelligent pathfinding 
+                    algorithms.
+                </p>
+                <div class="tech-tags">
+                    <span class="tech-tag">AI Algorithms</span>
+                    <span class="tech-tag">Revit API</span>
+                    <span class="tech-tag">WPF</span>
+                    <span class="tech-tag">MEP Automation</span>
+                    <span class="tech-tag">Machine Learning</span>
+                </div>
             </div>
 
+            <div class="timeline-item">
+                <div class="timeline-date">June 2025 — Jan 2026</div>
+                <h3 class="timeline-role">AEC Software Developer</h3>
+                <div class="timeline-company">
+                    <img src="Images/MicroBIM Fire.png" alt="MicroBim Fire" class="company-logo">
+                    <span>MicroBim Fire</span>
+                </div>
+                <p class="timeline-desc">
+                    Led the development of three major production-ready Revit plugins solving critical 
+                    workflow bottlenecks in fire protection engineering. Built sophisticated CAD-to-BIM 
+                    conversion tools with intelligent spatial analysis. Reduced manual modeling time by 70-80%.
+                </p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Revit API</span>
+                    <span class="tech-tag">C#</span>
+                    <span class="tech-tag">WPF / MVVM</span>
+                    <span class="tech-tag">IFC Standards</span>
+                    <span class="tech-tag">Spatial Analysis</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Oct 2022 — June 2023</div>
+                <h3 class="timeline-role">AEC Informatics Diploma</h3>
+                <div class="timeline-company">
+                    <img src="Images/ITI.png" alt="ITI" class="company-logo">
+                    <span>Information Technology Institute (ITI)</span>
+                </div>
+                <p class="timeline-desc">
+                    Completed 950+ hours of intensive hybrid training covering software development, 
+                    desktop and web applications, with specialized focus on AEC industry challenges. 
+                    Developed a comprehensive Common Data Environment (CDE) platform.
+                </p>
+                <div class="tech-tags">
+                    <span class="tech-tag">ASP.NET MVC</span>
+                    <span class="tech-tag">C#</span>
+                    <span class="tech-tag">BIM Workflows</span>
+                    <span class="tech-tag">ISO 19650</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Dec 2023 — Oct 2024</div>
+                <h3 class="timeline-role">Teaching Assistant & Planning Engineer</h3>
+                <div class="timeline-company">
+                    <img src="Images/Benha University.png" alt="Benha University" class="company-logo">
+                    <span>Benha University</span>
+                </div>
+                <p class="timeline-desc">
+                    Oversaw design quality assurance for university projects, ensuring full compliance 
+                    with building codes and standards. Assisted in delivering lectures and practical 
+                    sessions related to project management.
+                </p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Project Management</span>
+                    <span class="tech-tag">Quality Assurance</span>
+                    <span class="tech-tag">Code Compliance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">
+                <span class="bracket">&lt;</span>My Best Projects<span class="bracket">/&gt;</span>
+            </h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class='bx bx-transfer'></i>
+                    </div>
+                    <span class="project-arrow">↗</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-name">CadToRevit</h3>
+                    <div class="project-subtitle">Intelligent CAD-to-BIM Conversion</div>
+                    <p class="project-desc">
+                        Revolutionary Revit plugin for converting legacy CAD fire protection designs 
+                        into intelligent BIM models with intelligent line-to-pipe conversion and 
+                        advanced spatial analysis.
+                    </p>
+                    <span class="project-impact">70-80% time reduction</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class='bx bx-check-shield'></i>
+                    </div>
+                    <span class="project-arrow">↗</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-name">ModelChecker</h3>
+                    <div class="project-subtitle">BIM Quality Assurance System</div>
+                    <p class="project-desc">
+                        Automated model validation system ensuring design integrity and code compliance 
+                        with graph-based algorithms for connectivity analysis and visual feedback systems.
+                    </p>
+                    <span class="project-impact">NFPA Compliant</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class='bx bx-calculator'></i>
+                    </div>
+                    <span class="project-arrow">↗</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-name">CalcsManager</h3>
+                    <div class="project-subtitle">Hydraulic Calculation Management</div>
+                    <p class="project-desc">
+                        Comprehensive tool for organizing hydraulic calculation data with MVVM architecture, 
+                        LiveCharts visualization, and bi-directional data exchange with Revit.
+                    </p>
+                    <span class="project-impact">60% setup time reduction</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class='bx bx-data'></i>
+                    </div>
+                    <span class="project-arrow">↗</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-name">CDE Platform</h3>
+                    <div class="project-subtitle">Common Data Environment</div>
+                    <p class="project-desc">
+                        Collaborative platform for BIM workflows with secure document management, 
+                        version control, and real-time collaboration. ISO 19650 compliant.
+                    </p>
+                    <span class="project-impact">ITI Graduation Project</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class='bx bx-shopping-bag'></i>
+                    </div>
+                    <span class="project-arrow">↗</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-name">E-Commerce Platform</h3>
+                    <div class="project-subtitle">Full-Stack Web Application</div>
+                    <p class="project-desc">
+                        Dynamic web application with secure authentication, product management, 
+                        and RESTful API with JWT identity management using Three-Tier Architecture.
+                    </p>
+                    <span class="project-impact">ASP.NET Core</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills-section" id="skills">
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">
+                <span class="bracket">&lt;</span>Skills & Expertise<span class="bracket">/&gt;</span>
+            </h2>
+        </div>
+        <div class="skills-container">
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Programming Languages</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">C# / .NET Framework</li>
+                        <li class="skill-item">C / C++</li>
+                        <li class="skill-item">Python</li>
+                        <li class="skill-item">TypeScript / JavaScript</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">BIM & CAD Technologies</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Revit API (2020-2026)</li>
+                        <li class="skill-item">AutoCAD API</li>
+                        <li class="skill-item">SAP API</li>
+                        <li class="skill-item">IFC Standards</li>
+                        <li class="skill-item">Dynamo / Navisworks</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Software Architecture</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">WPF / MVVM</li>
+                        <li class="skill-item">ASP.NET Core MVC</li>
+                        <li class="skill-item">Repository Pattern</li>
+                        <li class="skill-item">Dependency Injection</li>
+                        <li class="skill-item">SOLID Principles</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Development Tools</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">HandyControl</li>
+                        <li class="skill-item">LiveCharts</li>
+                        <li class="skill-item">FluentValidation</li>
+                        <li class="skill-item">Nice3point.Revit.Toolkit</li>
+                        <li class="skill-item">Git / GitHub</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Database & Web</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Microsoft SQL Server</li>
+                        <li class="skill-item">ADO.NET / EF Core</li>
+                        <li class="skill-item">REST API</li>
+                        <li class="skill-item">HTML5 / CSS3</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Domain Expertise</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Fire Protection Engineering</li>
+                        <li class="skill-item">MEP Systems Design</li>
+                        <li class="skill-item">Hydraulic Calculations</li>
+                        <li class="skill-item">NFPA Compliance</li>
+                        <li class="skill-item">BIM Workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+        <div class="contact-content">
+            <div class="section-header" style="justify-content: center;">
+                <span class="section-number">06</span>
+            </div>
+            <h2 class="contact-title">Let's Work Together</h2>
+            <p class="contact-desc">
+                I'm currently available for new opportunities in AEC software development. 
+                Whether you need BIM automation tools, Revit plugins, or MEP system solutions, 
+                I'd love to hear about your project.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:gaberraffat8@gmail.com" class="contact-link">
+                    <i class='bx bx-envelope'></i>
+                    <span>gaberraffat8@gmail.com</span>
+                </a>
+                <a href="tel:+201155032176" class="contact-link">
+                    <i class='bx bx-phone'></i>
+                    <span>+20 115 503 2176</span>
+                </a>
+            </div>
             <div class="social-links">
-                <a href="https://github.com/AhmedMoenes" target="_blank" aria-label="GitHub">
+                <a href="https://github.com/GaberRaafat" target="_blank" class="social-link" aria-label="GitHub">
                     <i class='bx bxl-github'></i>
                 </a>
-                <a href="https://linkedin.com/in/ahmed-moenes" target="_blank" aria-label="LinkedIn">
+                <a href="https://linkedin.com/in/gaber-raafat" target="_blank" class="social-link" aria-label="LinkedIn">
                     <i class='bx bxl-linkedin'></i>
                 </a>
-                <a href="mailto:amunes.f98@gmail.com" aria-label="Email">
+                <a href="mailto:gaberraffat8@gmail.com" class="social-link" aria-label="Email">
                     <i class='bx bx-envelope'></i>
                 </a>
             </div>
-        </aside>
+        </div>
+    </section>
 
-        <!-- RIGHT CONTENT -->
-        <main class="main-content">
-            <!-- ABOUT SECTION -->
-            <section id="about">
-                <h2 class="section-title">About</h2>
-                <div class="about-text">
-                    <p>
-                        I'm an <strong>AEC-focused Software Developer</strong> who bridges the gap between structural 
-                        integrity and software architecture. Unlike generalist developers, I understand the engineering 
-                        "why" behind the code.
-                    </p>
-                    <p>
-                        I graduated in <span class="highlight">2021</span> from 
-                        <strong>Mansoura University's Civil Engineering</strong> program, where I ranked 
-                        <span class="highlight">second in my class</span>. This foundation gives me unique insight 
-                        into the structural and engineering challenges that my software solutions address.
-                    </p>
-                    <p>
-                        My expertise lies in <a href="#projects">Computational Geometry</a> and 
-                        <strong>Revit Automation</strong>. I build sophisticated plugins that solve the "impossible" 
-                        geometry problems standard tools can't handle, integrating disparate systems (CAD, Revit, Web) 
-                        into cohesive workflows.
-                    </p>
-                    <p>
-                        Currently, I'm a developer at <a href="#experience">WBD Group</a>, where I work on the 
-                        development of advanced Revit automation tools that drastically reduce manual engineering 
-                        hours through custom algorithms.
-                    </p>
-                    <p>
-                        When I'm not coding, I'm probably diving into research on smart materials or exploring 
-                        the intersection of material science and data analysis at 
-                        <a href="https://www.rwth-aachen.de/" target="_blank">RWTH Aachen University</a>.
-                    </p>
-                </div>
-            </section>
-
-            <!-- EXPERIENCE SECTION -->
-            <section id="experience">
-                <h2 class="section-title">Experience</h2>
-                <div class="experience-list">
-                    <div class="experience-card">
-                        <div class="experience-date">
-                            Feb 2026 — Present
-                            <img src="Images/WBD Group.png" alt="WBD Group" class="company-logo">
-                        </div>
-                        <div class="experience-content">
-                            <h3 class="experience-role">
-                                AEC Developer · WBD Group
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="experience-desc">
-                                Developing cutting-edge BIM automation solutions and custom Revit plugins 
-                                for large-scale construction projects. Implementing computational design 
-                                workflows and integrating various AEC software platforms.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Revit API</span>
-                                <span class="tech-tag">C#</span>
-                                <span class="tech-tag">BIM Automation</span>
-                                <span class="tech-tag">Dynamo</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-date">
-                            June 2025 — Jan 2026
-                            <img src="Images/MicroBIM Fire.png" alt="MicroBIM Fire" class="company-logo">
-                        </div>
-                        <div class="experience-content">
-                            <h3 class="experience-role">
-                                AEC Developer · MicroBIM Fire
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="experience-desc">
-                                Led the development of advanced Revit automation tools for fire protection 
-                                systems, drastically reducing manual engineering hours through custom algorithms. 
-                                Built sophisticated computational geometry solutions using Voronoi diagrams 
-                                and polygon operations for optimal sprinkler placement.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Revit API</span>
-                                <span class="tech-tag">C#</span>
-                                <span class="tech-tag">WPF</span>
-                                <span class="tech-tag">NetTopologySuite</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-date">
-                            Oct 2024 — June 2025
-                            <img src="Images/ITI.png" alt="ITI" class="company-logo">
-                        </div>
-                        <div class="experience-content">
-                            <h3 class="experience-role">
-                                AEC Informatics Diploma · ITI
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="experience-desc">
-                                Completed 950+ hours of intensive training focused on Software Development 
-                                lifecycles applied specifically to the Construction industry. Specialized in 
-                                BIM automation, web development, and database design.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">ASP.NET Core</span>
-                                <span class="tech-tag">Entity Framework</span>
-                                <span class="tech-tag">SQL Server</span>
-                                <span class="tech-tag">BIM</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-date">
-                            Dec 2022 — Oct 2024
-                            <img src="Images/Mansoura University.png" alt="Mansoura University" class="company-logo">
-                        </div>
-                        <div class="experience-content">
-                            <h3 class="experience-role">
-                                Teaching Assistant & Structural Engineer · Mansoura University
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="experience-desc">
-                                Taught structural engineering courses while working on real-world structural 
-                                analysis projects. Combined academic rigor with practical engineering solutions.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Structural Analysis</span>
-                                <span class="tech-tag">Teaching</span>
-                                <span class="tech-tag">AutoCAD</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PROJECTS SECTION -->
-            <section id="projects">
-                <h2 class="section-title">Projects</h2>
-                <div class="project-list">
-                    <div class="project-card">
-                        <img src="Images/Sprinkler.png" alt="Auto Sprinkler Spacing" class="project-image">
-                        <div class="project-content">
-                            <h3 class="project-title">
-                                Auto Sprinkler Spacing Suite
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="project-desc">
-                                A comprehensive suite of Revit add-ins automating sprinkler distribution for 
-                                multiple hazard classifications (BC, EXP, CS) using Voronoi diagrams and 
-                                computational geometry. Engineered a scalable automation framework with 
-                                NetTopologySuite for optimal distribution regardless of classification constraints. 
-                                Built a custom multi-layer WPF Rendering Engine to bypass Revit viewport lag, 
-                                achieving backward compatibility.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Revit API</span>
-                                <span class="tech-tag">WPF</span>
-                                <span class="tech-tag">NetTopologySuite</span>
-                                <span class="tech-tag">Voronoi Algorithms</span>
-                                <span class="tech-tag">NFPA Compliance</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <img src="Images/Rooms.png" alt="Rooms Generator" class="project-image">
-                        <div class="project-content">
-                            <h3 class="project-title">
-                                Rooms Generator
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="project-desc">
-                                Hybrid C#/Python Revit plugin that intelligently converts raw CAD drawings into 
-                                native Revit rooms. Architected a solution embedding Python runtime (Python.NET) 
-                                directly inside the C# add-in for advanced extraction algorithms. Handles 
-                                large-scale data processing (10,000+ elements) with memory caching, abstracting 
-                                geometry differences between CAD lines and Revit objects. Leverages NetTopologySuite 
-                                for complex polygon union, splitting, and topology healing.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">C# / .NET 8</span>
-                                <span class="tech-tag">Python.NET</span>
-                                <span class="tech-tag">Revit API</span>
-                                <span class="tech-tag">CAD Interop</span>
-                                <span class="tech-tag">NetTopologySuite</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <img src="Images/amend elements.png" alt="Amend Elements Host" class="project-image">
-                        <div class="project-content">
-                            <h3 class="project-title">
-                                Amend Elements Host
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="project-desc">
-                                Fixes "orphaned" MEP elements in complex BIM models using a custom 3D raycasting 
-                                engine that shoots vectors from equipment pieces to detect nearest valid 
-                                architectural surfaces (based on user selected hosting options).
-                                Applied coordinate transformation to ensure accuracy across linked files with different shared coordinates.
-                                Features batch processing to fix thousands of elements in seconds.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">3D Raycasting</span>
-                                <span class="tech-tag">Linear Algebra</span>
-                                <span class="tech-tag">Revit API</span>
-                                <span class="tech-tag">Cross-Document Mapping</span>
-                                <span class="tech-tag">Serilog</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <img src="Images/BIMIssueManager.png" alt="BIM Issue Manager" class="project-image">
-                        <div class="project-content">
-                            <h3 class="project-title">
-                                BIM Issue Manager
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="project-desc">
-                                A full-stack 3-way sync ecosystem (Desktop App + Revit Plugin + Web API) for 
-                                centralized issue tracking, similar to enterprise tools like BIMCollab. 
-                                Designed architecture where a standalone WPF Desktop App communicates with 
-                                a custom Revit Plugin via a central REST API. Built real-time synchronization 
-                                using WebSockets for instant updates, with secure JWT authentication and 
-                                role-based authorization across all three components. Includes comprehensive 
-                                logging and error handling for production reliability.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">WPF / MVVM</span>
-                                <span class="tech-tag">ASP.NET Core API</span>
-                                <span class="tech-tag">WebSockets</span>
-                                <span class="tech-tag">JWT Auth</span>
-                                <span class="tech-tag">SQL Server</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <img src="Images/ConstructEd.png" alt="ConstructEd" class="project-image">
-                        <div class="project-content">
-                            <h3 class="project-title">
-                                Full Stack Web Applications
-                                <span class="arrow">↗</span>
-                            </h3>
-                            <p class="project-desc">
-                                <strong>ConstructEd:</strong> A responsive educational platform for AEC courses 
-                                built using Clean Architecture and the Repository Pattern for maintainability. 
-                                <strong>EzTickets:</strong> A high-performance RESTful API for ticketing services 
-                                designed with N-Tier Architecture, focusing on Dependency Injection and SOLID 
-                                principles. Both feature JWT-based authentication, role-based authorization, 
-                                optimized database queries (60% faster response times), and comprehensive 
-                                Swagger/OpenAPI documentation.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">ASP.NET Core 8</span>
-                                <span class="tech-tag">Entity Framework</span>
-                                <span class="tech-tag">SQL Server</span>
-                                <span class="tech-tag">Clean Architecture</span>
-                                <span class="tech-tag">Swagger</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SKILLS SECTION -->
-            <section id="skills">
-                <h2 class="section-title">Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Core Languages</h3>
-                        <ul>
-                            <li>C# / .NET</li>
-                            <li>Python (Interop)</li>
-                            <li>C++</li>
-                            <li>TypeScript</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>AEC Technology</h3>
-                        <ul>
-                            <li>Revit API</li>
-                            <li>Computational Geometry</li>
-                            <li>AutoCAD API</li>
-                            <li>IFC Standards</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Software Architecture</h3>
-                        <ul>
-                            <li>WPF (MVVM / Prism)</li>
-                            <li>ASP.NET Core (Web API)</li>
-                            <li>Dependency Injection</li>
-                            <li>Design Patterns (SOLID)</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Tools & Platforms</h3>
-                        <ul>
-                            <li>Git / GitHub</li>
-                            <li>SQL Server</li>
-                            <li>Visual Studio</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- FOOTER -->
-            <footer>
-                <p class="footer-text">
-                    Built with pure HTML & CSS, inspired by 
-                    <a href="https://brittanychiang.com/" target="_blank">Brittany Chiang's</a> design. 
-                </p>
-                <p class="footer-text" style="margin-top: 15px; color: var(--text-color);">
-                    Cairo, Egypt · +20 101 762 4010 · 
-                    <a href="mailto:amunes.f98@gmail.com">amunes.f98@gmail.com</a>
-                </p>
-            </footer>
-        </main>
-    </div>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p class="footer-text">
+            © 2026 Gaber Raafat · Cairo, Egypt
+        </p>
+        <p class="footer-text">
+            Inspired by <a href="https://briceclain.com/" target="_blank">Brice Clain</a>'s design
+        </p>
+    </footer>
 
     <script>
-        // Gradient background follows mouse
-        const gradientBg = document.getElementById('gradientBg');
-        
-        document.addEventListener('mousemove', (e) => {
-            if (window.innerWidth > 1024) {
-                gradientBg.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
-            }
-        });
-
-        // Navigation active state on scroll
-        const sections = document.querySelectorAll('section');
-        const navItems = document.querySelectorAll('.nav-item');
+        // Navigation dot active state
+        const navDots = document.querySelectorAll('.nav-dot');
+        const allSections = document.querySelectorAll('section');
 
         const observerOptions = {
             root: null,
-            rootMargin: '-20% 0px -70% 0px',
+            rootMargin: '-40% 0px -40% 0px',
             threshold: 0
         };
 
-        const observer = new IntersectionObserver((entries) => {
+        const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    navItems.forEach(item => {
-                        item.classList.remove('active');
-                        if (item.dataset.target === entry.target.id) {
-                            item.classList.add('active');
+                    navDots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.dataset.target === entry.target.id) {
+                            dot.classList.add('active');
                         }
                     });
                 }
             });
         }, observerOptions);
 
-        sections.forEach(section => observer.observe(section));
+        allSections.forEach(section => sectionObserver.observe(section));
 
         // Navigation click handlers
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                const targetId = item.dataset.target;
+        navDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const targetId = dot.dataset.target;
                 const targetSection = document.getElementById(targetId);
                 if (targetSection) {
                     targetSection.scrollIntoView({ behavior: 'smooth' });
                 }
             });
+        });
+
+        // Smooth reveal animations
+        const revealElements = document.querySelectorAll('.timeline-item, .project-card, .skill-category, .stat-item');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            revealObserver.observe(el);
         });
     </script>
 </body>
